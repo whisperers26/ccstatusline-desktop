@@ -3,7 +3,7 @@ import { describe, expect, test } from 'claude-code/testing'
 
 import { BAND } from './fixtures/band'
 import { ENGINE_OUTPUT } from './fixtures/engine-output'
-import { rowsOf } from './fixtures/rows-of'
+import { modsPartOf, rowsOf } from './fixtures/rows-of'
 import { exited, isLeftAlone, printed, worldOf } from './fixtures/world'
 import type { World } from './fixtures/world'
 
@@ -536,7 +536,7 @@ describe('register', () => {
 
     await clock.settle()
 
-    expect(await ui.drawn()).toMatchObject({
+    expect(modsPartOf(await ui.drawn())).toMatchObject({
       children: [
         {
           type: 'Box',

@@ -1,6 +1,6 @@
 {
   "name": "ccstatusline-desktop",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "description": "Your ccstatusline status line in the Claude Code desktop app and VS Code extension: the same widgets, colours and settings, drawn in the band above the prompt.",
   "author": {
     "name": "whisperers26",

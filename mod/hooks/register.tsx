@@ -91,8 +91,9 @@ export const register: Register = (on, options) => {
 
   // A terminal shows these lines under its prompt with a status line of its
   // own: ccstatusline itself, which the mod installs where there is none. The
-  // band is the desktop app's
-  const drawsOn = (surface: RenderSurface) => surface === 'desktop'
+  // band is for the desktop app and the VS Code extension's chat panel
+  const drawsOn = (surface: RenderSurface) =>
+    surface === 'desktop' || surface === 'vscode'
 
   /** Whether this session has looked at the terminal's ccstatusline. */
   let isTerminalLookedAt = false
@@ -134,10 +135,10 @@ export const register: Register = (on, options) => {
 
         const snapshotPath = await snapshotPathFor(host)
 
-        // The desktop app lays text out in a proportional font, where a width
-        // in cells means nothing, and a snapshot's reader lays the lines out
-        // itself: for both the engine is given room no line reaches, and what
-        // shows the lines spaces the padded groups
+        // What draws the band lays text out in a font of its own, where a
+        // width in cells means nothing, and a snapshot's reader lays the lines
+        // out itself: for both the engine is given room no line reaches, and
+        // what shows the lines spaces the padded groups
         const columns =
           drawing.size > 0 || snapshotPath !== undefined
             ? UNBOUNDED_COLUMNS

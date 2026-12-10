@@ -2,6 +2,7 @@ type Drawn = {
   type?: string
   props?: Record<string, unknown>
   children?: readonly unknown[]
+  part?: { plugin?: string }
 }
 
 const isDrawn = (value: unknown): value is Drawn =>
@@ -31,6 +32,22 @@ const spansOf = (node: unknown, href?: unknown): Record<string, unknown>[] => {
     : children.flatMap(child => spansOf(child, href))
 }
 
+const childrenOf = (node: unknown): readonly unknown[] =>
+  isDrawn(node) ? (node.children ?? []) : []
+
+/**
+ * The mod's own tree in a drawn band. Claude Code 2.1.341 stacks what every
+ * hook drew into one tree, each part named by its plugin; an older one answers
+ * the mod's tree alone.
+ *
+ * @param tree the band as `ui.drawn()` answers it
+ * @returns the part the mod drew, or the tree itself where it has no parts
+ */
+export const modsPartOf = (tree: unknown): unknown =>
+  (isDrawn(tree) ? tree.children : undefined)?.find(
+    child => isDrawn(child) && child.part?.plugin === 'ccstatusline-desktop',
+  ) ?? tree
+
 /**
  * A drawn band read back as rows of spans, non-breaking spaces as plain ones:
  * what the mod drew, in a shape a test compares at a glance.
@@ -39,7 +56,7 @@ const spansOf = (node: unknown, href?: unknown): Record<string, unknown>[] => {
  * @returns one array per row, each span its text and `Text` props
  */
 export const rowsOf = (tree: unknown): Record<string, unknown>[][] =>
-  (isDrawn(tree) ? (tree.children ?? []) : []).map(row =>
+  childrenOf(modsPartOf(tree)).map(row =>
     spansOf(row).map(span => ({
       ...span,
       text: String(span.text).replaceAll(' ', ' '),

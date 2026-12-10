@@ -1,8 +1,8 @@
 # ccstatusline desktop
 
-**Your [ccstatusline](https://github.com/sirmalloc/ccstatusline) status line, in the Claude Code desktop app and in the AI Assistant chat of JetBrains IDEs too.**
+**Your [ccstatusline](https://github.com/sirmalloc/ccstatusline) status line, in the Claude Code desktop app, in the VS Code extension's chat panel and in the AI Assistant chat of JetBrains IDEs too.**
 
-ccstatusline desktop is a fork of ccstatusline. A terminal session of Claude Code shows a status line by running a `statusLine` command; the desktop app runs no such command, and neither does a JetBrains IDE that runs Claude in its AI chat, so the line disappears in both. This fork adds two things: a Claude Code mod (a plugin) that draws the same lines in the band above the desktop app's prompt, and a [JetBrains plugin](#jetbrains-ides), installed with one command, that draws them above the chat's input.
+ccstatusline desktop is a fork of ccstatusline. A terminal session of Claude Code shows a status line by running a `statusLine` command; the desktop app runs no such command, and neither does the VS Code extension's chat panel or a JetBrains IDE that runs Claude in its AI chat, so the line disappears in all three. This fork adds two things: a Claude Code mod (a plugin) that draws the same lines in the band above the prompt of the desktop app and of the VS Code panel, and a [JetBrains plugin](#jetbrains-ides), installed with one command, that draws them above the chat's input.
 
 In the desktop app:
 
@@ -15,6 +15,7 @@ Total: 22.7M | Session: 42.5% | Reset: 1hr 59m | Weekly: 15.0% | Weekly Reset: 3
 ```
 
 - **Desktop app**: your ccstatusline layout, with its widgets, colours, links and as many lines as you configured, refreshed after every turn and on a timer.
+- **VS Code**: the same band above the prompt of the Claude Code extension's chat panel, [from extension 2.1.299](#in-vs-code).
 - **Terminal**: ccstatusline itself, exactly as upstream ships it, under the prompt. The mod draws nothing there; where your terminal has no ccstatusline yet, it [installs it for you](#in-a-terminal). The engine under `src/` is unmodified upstream code, so the `statusLine` command, the configuration TUI and every widget work as the [ccstatusline docs](docs/USAGE.md) describe.
 - **JetBrains IDEs, Android Studio included**: the same lines above the input of an AI Assistant chat with Claude, drawn by a small plugin that [one command installs](#jetbrains-ides).
 - **One layout for all**: the mod reads the same `~/.config/ccstatusline/settings.json` the terminal does.
@@ -22,7 +23,7 @@ Total: 22.7M | Session: 42.5% | Reset: 1hr 59m | Weekly: 15.0% | Weekly Reset: 3
 ## With or without ccstatusline
 
 > [!IMPORTANT]
-> **ccstatusline desktop works with or without ccstatusline already installed.** It carries its own copy of the ccstatusline engine (2.2.32) for the desktop app's band. In a terminal the status line is always ccstatusline's own: where you have none, the mod installs ccstatusline 2.2.32 for you, and the two share one layout.
+> **ccstatusline desktop works with or without ccstatusline already installed.** It carries its own copy of the ccstatusline engine (2.2.32) for the band. In a terminal the status line is always ccstatusline's own: where you have none, the mod installs ccstatusline 2.2.32 for you, and the two share one layout.
 
 How it goes with the ccstatusline in your terminal depends on that one's version:
 
@@ -50,7 +51,13 @@ or, inside a terminal session of Claude Code, `/plugin install ccstatusline-desk
 
 That installs the latest release, not the tip of `main`.
 
-The plugin is all you need. It carries its own copy of the ccstatusline engine for the desktop app's band, and where you have never used ccstatusline the band shows its default layout.
+The plugin is all you need. It carries its own copy of the ccstatusline engine for the band, and where you have never used ccstatusline the band shows its default layout.
+
+### In VS Code
+
+The chat panel of Anthropic's Claude Code extension draws the band from extension version 2.1.299. There is nothing else to install: a plugin installed as above, at the default user scope, loads there too. Start a new conversation in the panel and the band appears above the prompt. It has been tested with Claude Code's mod test kit only, not yet seen in VS Code.
+
+With the extension's `claudeCode.useTerminal` setting on, Claude Code runs in a terminal, and the status line there is [ccstatusline's own](#in-a-terminal).
 
 ### In a terminal
 
@@ -141,6 +148,7 @@ There is nothing to do: the band draws itself wherever the mod is enabled.
 | Where | What draws the status line |
 | --- | --- |
 | Desktop app | The mod, in the band above the prompt |
+| VS Code extension's chat panel | The mod, in the band above the prompt |
 | Terminal | ccstatusline itself, under the prompt, run by the `statusLine` of your Claude Code settings; the mod [installs it](#in-a-terminal) where there is none, and draws nothing there |
 | JetBrains AI Assistant chat with Claude | The [JetBrains plugin](#jetbrains-ides), above the chat's input, from the lines the mod runs |
 
@@ -271,11 +279,11 @@ The plugin also drops snapshots no session has written for a week.
 
 ### What differs from a terminal
 
-- In the desktop app the lines sit above the prompt, not under it: that is where Claude Code lets a mod draw.
+- In the desktop app and in VS Code the lines sit above the prompt, not under it: that is where Claude Code lets a mod draw.
 - Claude Code hands a mod a little less than it hands a `statusLine` command. Vim mode, worktree details, lines added and removed, and API duration are missing, so a widget built only on one of those shows its empty state.
 - In the desktop app's band the thinking effort follows the picker or `/effort` within a couple of seconds, with one exception: Claude Code gives a mod no way to read `max` (it is kept nowhere but in the session). A `max` picked before the first level the band could see shows at the start of the next prompt, not before. Typing `/effort max` shows at once.
 - Powerline separators need a font that has their glyphs. The desktop app draws them only if its code font does.
-- The band is drawn in the desktop app only. A terminal has ccstatusline's own status line, and Claude Code does not offer the band to the VS Code extension or the mobile app yet.
+- The band is drawn in the desktop app and the VS Code extension's chat panel only. A terminal has ccstatusline's own status line, and the mod draws nothing in the mobile app.
 - In a JetBrains IDE the lines are as old as the mod's last run, not redrawn on demand, and the engine's colours are a terminal's: one that would be lost on the IDE's theme is moved toward the theme's own text colour until it reads.
 
 ## Repository layout

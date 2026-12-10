@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ccstatusline-desktop",
-  "description": "ccstatusline desktop: the ccstatusline status line in the Claude Code desktop app",
+  "description": "ccstatusline desktop: the ccstatusline status line in the Claude Code desktop app and VS Code extension",
   "owner": {
     "name": "whisperers26",
     "url": "https://github.com/whisperers26"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "ccstatusline-desktop",
-      "description": "Your ccstatusline status line in the Claude Code desktop app: the same widgets, colours and settings, drawn in the band above the prompt.",
+      "description": "Your ccstatusline status line in the Claude Code desktop app and VS Code extension: the same widgets, colours and settings, drawn in the band above the prompt.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/whisperers26/ccstatusline-desktop.git",

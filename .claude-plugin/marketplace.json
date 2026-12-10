@@ -14,10 +14,10 @@
         "source": "git-subdir",
         "url": "https://github.com/whisperers26/ccstatusline-desktop.git",
         "path": "mod",
-        "ref": "ccstatusline-desktop--v1.4.5"
+        "ref": "ccstatusline-desktop--v1.4.6"
       },
       "category": "productivity",
-      "version": "1.4.5"
+      "version": "1.4.6"
     }
   ]
 }

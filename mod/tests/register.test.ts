@@ -524,6 +524,31 @@ describe('register', () => {
     expect(runs.map(widthOf)).toEqual(['1000'])
   })
 
+  test("draws the engine's lines in the band in VS Code", async ($, on) => {
+    const { clock } = worldOf(on)
+
+    await $.session.start(START)
+
+    const ui = await $.ui.mount({ ...BAND, surface: 'vscode' })
+
+    await clock.settle()
+
+    expect(rowsOf(await ui.drawn()).map(row => row.map(span => span.text))).toEqual([
+      ['Model: Opus 5.5', ' | ', 'Ctx: 183.4k'],
+      ['Total: 22.7M', ' | ', 'Session: 42.5%'],
+    ])
+  })
+
+  test('in VS Code too, no line is cut or padded to a width', async ($, on) => {
+    const { clock, runs } = worldOf(on)
+
+    await $.session.start(START)
+    await $.ui.mount({ ...BAND, surface: 'vscode' })
+    await clock.settle()
+
+    expect(runs.map(widthOf)).toEqual(['1000'])
+  })
+
   test("a line the engine padded apart is drawn as groups pushed to the band's edges", async ($, on) => {
     const { clock } = worldOf(on, {
       run: () => printed(`Model: Opus${' '.repeat(40)}main
